@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>AVALON SHOP — POIZON</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#030303;
+  --text:#f7f1ea;
+  --muted:#988f86;
+  --accent:#e8bb8c;
+  --line:rgba(255,255,255,.1);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:'Inter',sans-serif;overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ФОН */
+.blobs{position:fixed;inset:-25%;z-index:-2;pointer-events:none;filter:blur(125px)}
+.blob{position:absolute;border-radius:50%;opacity:.55;will-change:transform}
+.b1{width:75vmax;height:75vmax;background:radial-gradient(circle,#e8bb8c 0%,transparent 65%);top:-25%;left:-20%;animation:float1 26s ease-in-out infinite alternate}
+.b2{width:65vmax;height:65vmax;background:radial-gradient(circle,#6a4fd8 0%,transparent 65%);top:18%;right:-28%;animation:float2 30s ease-in-out infinite alternate}
+.b3{width:60vmax;height:60vmax;background:radial-gradient(circle,#1d4e85 0%,transparent 65%);bottom:-28%;left:12%;animation:float3 34s ease-in-out infinite alternate}
+@keyframes float1{to{transform:translate(8%,6%) scale(1.08)}}
+@keyframes float2{to{transform:translate(-7%,-5%) scale(1.12)}}
+@keyframes float3{to{transform:translate(5%,-8%) scale(1.06)}}
+
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:99;opacity:.03;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* СТЕКЛО */
+.glass{
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,rgba(255,255,255,.11),rgba(255,255,255,.025));
+  backdrop-filter:blur(34px) saturate(190%);
+  -webkit-backdrop-filter:blur(34px) saturate(190%);
+  border:1px solid rgba(255,255,255,.16);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.36),inset 0 -1px 0 rgba(255,255,255,.04),0 26px 64px rgba(0,0,0,.6);
+}
+.glass::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(115deg,transparent 25%,rgba(255,255,255,.17) 45%,transparent 65%);
+  transform:translateX(-120%);animation:sheen 9s ease-in-out infinite;
+}
+@keyframes sheen{0%,60%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+
+/* HEADER */
+header{
+  position:fixed;top:14px;left:14px;right:14px;z-index:60;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:11px 18px;border-radius:999px;
+}
+.logo{font-family:'Syne';font-weight:800;font-size:17px;letter-spacing:.07em}
+.logo span{color:var(--accent)}
+.pill{
+  padding:8px 16px;border-radius:999px;font-size:11px;font-weight:500;
+  text-decoration:none;color:var(--text);
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3);
+  transition:.3s;
+}
+.pill:active{transform:scale(.96)}
+
+/* APP */
+.app{height:100vh;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.app::-webkit-scrollbar{display:none}
+.view{
+  padding:104px 6% 160px;min-height:100vh;display:none;
+  animation:viewIn .6s cubic-bezier(.22,1,.36,1);
+}
+.view.active{display:block}
+@keyframes viewIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+/* СЕТКА */
+.page-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:center;min-height:calc(100vh - 240px)}
+.eyebrow{display:flex;align-items:center;gap:8px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+.dot{width:6px;height:6px;border-radius:50%;background:#7ddc7d;animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+h1{font-family:'Syne';font-weight:800;font-size:clamp(36px,7.5vw,68px);line-height:.94;letter-spacing:-.02em}
+h1 em{font-style:italic;color:var(--accent);font-weight:600}
+.hero-sub{color:var(--muted);font-size:14px;line-height:1.55;margin-top:16px;max-width:420px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.btn{
+  padding:13px 22px;border-radius:999px;font-size:12px;font-weight:600;
+  text-decoration:none;cursor:pointer;border:none;display:inline-flex;align-items:center;gap:8px;
+  transition:.35s cubic-bezier(.25,1,.5,1);
+}
+.btn-primary{background:var(--accent);color:#1a120b;box-shadow:0 10px 28px rgba(232,187,140,.25)}
+.btn-primary:active{transform:scale(.96)}
+.btn-outline{background:rgba(255,255,255,.05);color:var(--text);border:1px solid rgba(255,255,255,.16)}
+.btn-outline:active{transform:scale(.96)}
+
+/* 3D */
+.stage{position:relative;height:390px;display:flex;align-items:center;justify-content:center;perspective:1100px}
+.orbit{
+  position:absolute;width:82%;aspect-ratio:1;border-radius:50%;
+  border:1px solid rgba(255,255,255,.09);
+  box-shadow:0 0 110px rgba(232,187,140,.1) inset;
+  animation:orbitSpin 45s linear infinite;
+}
+.orbit::after{content:"";position:absolute;inset:14%;border-radius:50%;border:1px solid rgba(255,255,255,.06)}
+@keyframes orbitSpin{to{transform:rotate(360deg)}}
+.obj-wrap{position:relative;width:280px;height:280px;transform-style:preserve-3d;cursor:grab;touch-action:none}
+.obj-wrap:active{cursor:grabbing}
+.obj{
+  width:100%;height:100%;display:flex;align-items:center;justify-content:center;
+  filter:drop-shadow(0 36px 55px rgba(0,0,0,.75)) drop-shadow(0 0 36px rgba(255,255,255,.1));
+}
+.obj svg{width:100%;height:100%;overflow:visible}
+
+/* ПАНЕЛИ */
+.sec-head{margin-bottom:22px}
+.sec-head h2{font-family:'Syne';font-size:clamp(28px,5.5vw,44px);line-height:1.05}
+.sec-head p{color:var(--muted);font-size:13px;margin-top:8px;line-height:1.5}
+.panel{padding:22px;border-radius:26px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.field input,.field select{
+  width:100%;padding:13px 16px;border-radius:14px;background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.12);color:var(--text);font-family:inherit;font-size:14px;outline:none;
+}
+.field input:focus,.field select:focus{border-color:var(--accent)}
+.calc-result{
+  margin-top:16px;padding:18px;border-radius:18px;
+  background:rgba(232,187,140,.1);border:1px solid rgba(232,187,140,.25);
+  display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+}
+.calc-result span{color:var(--muted);font-size:12px}
+.calc-result b{font-family:'Syne';font-size:26px;color:var(--accent)}
+.breakdown{color:var(--muted);font-size:12px;line-height:1.7;margin-top:12px}
+
+/* КОНТАКТЫ */
+.contacts{border-top:1px solid var(--line)}
+.contact-row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:18px 0;border-bottom:1px solid var(--line);
+  text-decoration:none;color:var(--text);transition:.3s;
+}
+.contact-row:active{padding-left:10px}
+.c-left{display:flex;align-items:center;gap:14px}
+.c-icon{width:20px;height:20px;stroke:var(--accent);fill:none;stroke-width:1.6}
+.c-name{font-family:'Syne';font-size:16px}
+.c-val{color:var(--muted);font-size:12px}
+.c-arrow{color:var(--muted);font-size:18px}
+
+/* МЕНЮ LIQUID GLASS */
+.dock-wrap{position:fixed;bottom:20px;left:0;right:0;z-index:80;display:flex;justify-content:center;pointer-events:none}
+.dock{
+  pointer-events:auto;position:relative;display:flex;
+  padding:8px;border-radius:999px;touch-action:none;user-select:none;
+  width:min(92vw,430px);
+  background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.035));
+  backdrop-filter:blur(36px) saturate(200%);
+  -webkit-backdrop-filter:blur(36px) saturate(200%);
+  border:1px solid rgba(255,255,255,.2);
+  box-shadow:
+    inset 0 2px 0 rgba(255,255,255,.45),
+    inset 0 -1px 0 rgba(255,255,255,.08),
+    0 30px 80px rgba(0,0,0,.75),
+    0 0 0 1px rgba(0,0,0,.45);
+}
+.dock::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(120% 60% at 50% 0%,rgba(255,255,255,.2),transparent 60%);
+}
+.dock-indicator{
+  position:absolute;top:8px;bottom:8px;left:8px;
+  border-radius:999px;
+  background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,.1));
+  box-shadow:
+    inset 0 1.5px 0 rgba(255,255,255,.6),
+    inset 0 -1px 0 rgba(255,255,255,.1),
+    0 10px 24px rgba(0,0,0,.4);
+  transition:transform .6s cubic-bezier(.22,1,.36,1),width .35s cubic-bezier(.22,1,.36,1);
+  pointer-events:none;z-index:1;
+  filter:blur(.2px);
+}
+.dock-indicator::after{
+  content:"";position:absolute;inset:2px;border-radius:inherit;
+  background:linear-gradient(180deg,rgba(232,187,140,.18),transparent 60%);
+  opacity:.9;
+}
+.dock-btn{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;
+  padding:10px 0;border:none;background:transparent;color:var(--muted);
+  font-family:inherit;font-size:9px;letter-spacing:.02em;cursor:pointer;
+  position:relative;z-index:2;transition:color .35s,transform .35s;
+}
+.dock-btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;transition:stroke .35s,transform .35s cubic-bezier(.22,1,.36,1)}
+.dock-btn.active{color:var(--text)}
+.dock-btn.active svg{stroke:var(--accent);transform:translateY(-1.5px) scale(1.08)}
+
+/* МОБИЛЬНАЯ */
+@media(max-width:760px){
+  .page-grid{grid-template-columns:1fr;grid-template-areas:"text" "obj";gap:6px;min-height:auto;margin-top:8px}
+  .page-text{grid-area:text}
+  .stage{grid-area:obj;height:340px;margin-top:-6px}
+  .obj-wrap{width:235px;height:235px}
+  h1{font-size:clamp(38px,11vw,54px)}
+}
+</style>
+</head>
+<body>
+
+<div class="blobs" id="blobs">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+</div>
+
+<header class="glass">
+  <div class="logo">AVALON <span>SHOP</span></div>
+  <a href="https://wa.me/79142989282" target="_blank" rel="noopener" class="pill">Написать байеру</a>
+</header>
+
+<div class="app" id="app">
+
+  <!-- ЗАКАЗ -->
+  <section class="view active" id="view-order">
+    <div class="page-grid">
+      <div class="page-text">
+        <div class="eyebrow"><span class="dot"></span> ONLINE · ЗАКАЗЫ ОТКРЫТЫ</div>
+        <h1>Элитный байер <em>POIZON</em></h1>
+        <p class="hero-sub">Оригинал с проверкой подлинности. Выдача в Якутске или Борогонцах.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="switchView('calc')">Рассчитать заказ</button>
+          <a class="btn btn-outline" href="https://wa.me/79142989282" target="_blank" rel="noopener">Написать</a>
+        </div>
+      </div>
+      <div class="stage">
+        <div class="orbit"></div>
+        <div class="obj-wrap" data-obj="puffer"><div class="obj"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- КАЛЬКУЛЯТОР -->
+  <section class="view" id="view-calc">
+    <div class="page-grid">
+      <div class="page-text">
+        <div class="sec-head">
+          <h2>Калькулятор</h2>
+          <p>До 5000 ₽ — 500 ₽ с товара. От 5000 ₽ — 10% с товара. Логистика 600 ₽/кг.</p>
+        </div>
+        <div class="panel glass">
+          <div class="field"><label>Цена одного товара, ₽</label><input type="number" id="price" value="8000" min="0"></div>
+          <div class="field"><label>Количество</label><input type="number" id="qty" value="1" min="1"></div>
+          <div class="field"><label>Вес посылки, кг</label><input type="number" id="weight" value="1.2" step="0.1" min="0"></div>
+          <div class="calc-result"><span>Итого к оплате</span><b id="total">9 520 ₽</b></div>
+          <div class="breakdown" id="breakdown"></div>
+        </div>
+      </div>
+      <div class="stage">
+        <div class="orbit"></div>
+        <div class="obj-wrap" data-obj="sneaker"><div class="obj"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- НАСТРОЙКИ -->
+  <section class="view" id="view-settings">
+    <div class="page-grid">
+      <div class="page-text">
+        <div class="sec-head">
+          <h2>Настройки</h2>
+          <p>Город выдачи сохраняется на устройстве.</p>
+        </div>
+        <div class="panel glass">
+          <div class="field"><label>Город выдачи</label>
+            <select id="citySelect"><option>Якутск</option><option>Борогонцы</option></select>
+          </div>
+          <button class="btn btn-primary" id="saveSettings" style="width:100%;justify-content:center">Сохранить</button>
+        </div>
+      </div>
+      <div class="stage">
+        <div class="orbit"></div>
+        <div class="obj-wrap" data-obj="hoodie"><div class="obj"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ИНФО -->
+  <section class="view" id="view-info">
+    <div class="page-grid">
+      <div class="page-text">
+        <div class="sec-head">
+          <h2>Условия<br>и контакты</h2>
+          <p>Проверенный байер. Отправьте ссылку на товар и размер в мессенджер.</p>
+        </div>
+        <div class="contacts">
+          <a class="contact-row" href="https://wa.me/79142989282" target="_blank" rel="noopener">
+            <div class="c-left">
+              <svg class="c-icon" viewBox="0 0 24 24"><path d="M20.5 3.5A11.9 11.9 0 0 0 12 0 12 12 0 0 0 1.6 17.9L0 24l6.3-1.6A12 12 0 0 0 12 24a12 12 0 0 0 12-12 11.9 11.9 0 0 0-3.5-8.5ZM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8Z"/></svg>
+              <span class="c-name">WhatsApp</span>
+            </div>
+            <span class="c-val">+7 914 298-92-82</span><span class="c-arrow">→</span>
+          </a>
+          <a class="contact-row" href="https://t.me/Avalon_shop14" target="_blank" rel="noopener">
+            <div class="c-left">
+              <svg class="c-icon" viewBox="0 0 24 24"><path d="M22 2 2 9.8l5.4 1.9L20.4 4 8.8 13.2v5.2l2.9-3 4.2 3.1L22 2Z"/></svg>
+              <span class="c-name">Telegram</span>
+            </div>
+            <span class="c-val">@Avalon_shop14</span><span class="c-arrow">→</span>
+          </a>
+          <a class="contact-row" href="https://www.instagram.com/m_berezk1n?evlk=MTRhOG14czdod2Rycg==" target="_blank" rel="noopener">
+            <div class="c-left">
+              <svg class="c-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+              <span class="c-name">Instagram</span>
+            </div>
+            <span class="c-val">выкупы</span><span class="c-arrow">→</span>
+          </a>
+        </div>
+      </div>
+      <div class="stage">
+        <div class="orbit"></div>
+        <div class="obj-wrap" data-obj="jacket"><div class="obj"></div></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div class="dock-wrap">
+  <nav class="dock" id="dock">
+    <div class="dock-indicator" id="indicator"></div>
+    <button class="dock-btn active" data-view="order">
+      <svg viewBox="0 0 24 24"><path d="M6 7h12l-1.2 12H7.2L6 7Z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg><span>Заказ</span>
+    </button>
+    <button class="dock-btn" data-view="calc">
+      <svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h2"/></svg><span>Калькулятор</span>
+    </button>
+    <button class="dock-btn" data-view="settings">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5h0a1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg><span>Настройки</span>
+    </button>
+    <button class="dock-btn" data-view="info">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Инфо</span>
+    </button>
+  </nav>
+</div>
+
+<script>
+/* НАСТРОЙКИ */
+const citySelect=document.getElementById('citySelect');
+citySelect.value=localStorage.getItem('avalon_city')||'Якутск';
+document.getElementById('saveSettings').onclick=()=>{
+  localStorage.setItem('avalon_city',citySelect.value);
+  const b=document.getElementById('saveSettings');b.textContent='Сохранено ✓';
+  setTimeout(()=>b.textContent='Сохранить',1400);
+};
+
+/* КАЛЬКУЛЯТОР */
+const priceEl=document.getElementById('price'),qtyEl=document.getElementById('qty'),weightEl=document.getElementById('weight');
+const totalEl=document.getElementById('total'),breakdownEl=document.getElementById('breakdown');
+function calc(){
+  const price=parseFloat(priceEl.value)||0,qty=parseInt(qtyEl.value)||1,weight=parseFloat(weightEl.value)||0;
+  const goods=price*qty,commPer=price<5000?500:price*0.10,comm=commPer*qty,log=weight*600,total=goods+comm+log;
+  totalEl.textContent=Math.round(total).toLocaleString('ru-RU')+' ₽';
+  breakdownEl.innerHTML=`Товары: ${Math.round(goods).toLocaleString('ru-RU')} ₽<br>Комиссия: ${Math.round(comm).toLocaleString('ru-RU')} ₽<br>Логистика: ${Math.round(log).toLocaleString('ru-RU')} ₽`;
+}
+[priceEl,qtyEl,weightEl].forEach(el=>el.addEventListener('input',calc));calc();
+
+/* 3D-ВЕЩИ */
+const objs={
+  puffer:`<svg viewBox="0 0 200 200"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c9c0b6"/></linearGradient></defs><path d="M66 30c14-8 54-8 68 0 10 6 14 16 14 28v96c0 8-6 14-14 14H66c-8 0-14-6-14-14V58c0-12 4-22 14-28Z" fill="url(#g1)" stroke="rgba(255,255,255,.8)" stroke-width="2"/><path d="M52 66h96M52 94h96M52 122h96" stroke="rgba(0,0,0,.14)" stroke-width="3"/><path d="M90 30v138" stroke="rgba(0,0,0,.18)" stroke-width="2"/></svg>`,
+  sneaker:`<svg viewBox="0 0 220 140"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cec6bc"/></linearGradient></defs><path d="M24 92c16-6 32-22 46-36 10-10 20-12 30-8l18 12c16 10 38 18 66 20 12 1 18 8 18 16v10c0 8-6 12-14 12H34c-10 0-16-8-16-16 0-4 2-8 6-10Z" fill="url(#g2)" stroke="rgba(255,255,255,.8)" stroke-width="2"/><path d="M58 84c12 4 26 4 40-2" stroke="rgba(0,0,0,.16)" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M32 116h156" stroke="rgba(0,0,0,.22)" stroke-width="6" stroke-linecap="round"/></svg>`,
+  hoodie:`<svg viewBox="0 0 220 180"><defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cbc3b9"/></linearGradient></defs><path d="M78 26c10-8 54-8 64 0 6 4 8 10 8 18v10l26 16c6 4 8 10 6 16l-6 20c-2 6-8 8-14 6l-12-4v48c0 6-4 10-10 10H80c-6 0-10-4-10-10v-48l-12 4c-6 2-12 0-14-6l-6-20c-2-6 0-12 6-16l26-16V44c0-8 2-14 8-18Z" fill="url(#g3)" stroke="rgba(255,255,255,.8)" stroke-width="2"/><path d="M96 26c4 12 24 12 28 0" stroke="rgba(0,0,0,.18)" stroke-width="3" fill="none"/></svg>`,
+  jacket:`<svg viewBox="0 0 220 190"><defs><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d0c8be"/></linearGradient></defs><path d="M74 24c12-8 60-8 72 0 8 6 12 14 12 24v96c0 8-6 14-14 14H76c-8 0-14-6-14-14V48c0-10 4-18 12-24Z" fill="url(#g4)" stroke="rgba(255,255,255,.8)" stroke-width="2"/><path d="M110 30v126" stroke="rgba(0,0,0,.2)" stroke-width="2"/><path d="M76 56h68M76 80h68M76 104h68M76 128h68" stroke="rgba(0,0,0,.1)" stroke-width="2"/></svg>`
+};
+
+document.querySelectorAll('.obj-wrap').forEach(w=>{
+  const name=w.dataset.obj,el=w.querySelector('.obj');
+  el.innerHTML=objs[name];
+  let rotY=0,rotX=-6,vel=0,dragging=false,lastX=0,lastY=0;
+  (function loop(){
+    if(!dragging){rotY+=vel;vel*=.94;if(Math.abs(vel)<.04)vel=.04;}
+    rotY+=.12;
+    w.style.transform=`rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+    requestAnimationFrame(loop);
+  })();
+  w.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;vel=0;w.setPointerCapture(e.pointerId)});
+  w.addEventListener('pointermove',e=>{
+    if(!dragging)return;
+    const dx=e.clientX-lastX,dy=e.clientY-lastY;
+    rotY+=dx*.7;rotX=Math.max(-28,Math.min(28,rotX-dy*.35));
+    lastX=e.clientX;lastY=e.clientY;vel=dx*.5;
+  });
+  w.addEventListener('pointerup',()=>dragging=false);
+  w.addEventListener('pointercancel',()=>dragging=false);
+});
+
+/* ВКЛАДКИ */
+const views={order:'view-order',calc:'view-calc',settings:'view-settings',info:'view-info'};
+const dockBtns=[...document.querySelectorAll('.dock-btn')];
+const indicator=document.getElementById('indicator');
+const dock=document.getElementById('dock');
+const order=['order','calc','settings','info'];
+let currentView=0;
+
+function setIndicator(i,animate=true){
+  const w=(dock.clientWidth-16)/4;
+  indicator.style.width=w+'px';
+  indicator.style.transition=animate?'transform .6s cubic-bezier(.22,1,.36,1),width .35s cubic-bezier(.22,1,.36,1)':'none';
+  indicator.style.transform=`translateX(${i*w}px)`;
+}
+function switchView(name){
+  const i=order.indexOf(name);
+  Object.values(views).forEach(id=>document.getElementById(id).classList.remove('active'));
+  document.getElementById(views[name]).classList.add('active');
+  currentView=i;
+  dockBtns.forEach((b,k)=>b.classList.toggle('active',k===i));
+  setIndicator(i);
+  document.getElementById('app').scrollTo({top:0,behavior:'smooth'});
+}
+dockBtns.forEach((b,i)=>b.addEventListener('click',()=>switchView(b.dataset.view)));
+
+window.addEventListener('resize',()=>setIndicator(currentView,false));
+window.addEventListener('load',()=>setIndicator(currentView,false));
+setTimeout(()=>setIndicator(currentView),150);
+
+/* ПЕРЕТАСКИВАНИЕ МЕНЮ (ПЛАВНОЕ) */
+let startX=0,draggingDock=false,startIdx=0;
+dock.addEventListener('pointerdown',e=>{
+  if(e.target.closest('.dock-btn')) return;
+  draggingDock=true;startX=e.clientX;startIdx=currentView;
+  dock.setPointerCapture(e.pointerId);
+  indicator.style.transition='none';
+});
+dock.addEventListener('pointermove',e=>{
+  if(!draggingDock)return;
+  const w=(dock.clientWidth-16)/4;
+  const dx=e.clientX-startX;
+  let pos=startIdx*w+dx;pos=Math.max(0,Math.min(w*3,pos));
+  indicator.style.width=w+'px';
+  indicator.style.transform=`translateX(${pos}px)`;
+  // лёгкое растяжение капсулы по направлению движения
+  const stretch=Math.min(18,Math.abs(dx)*.12);
+  indicator.style.width=(w+stretch)+'px';
+});
+function endDockDrag(e){
+  if(!draggingDock)return;draggingDock=false;
+  const w=(dock.clientWidth-16)/4;
+  const dx=e.clientX-startX;
+  let idx=Math.round((startIdx*w+dx)/w);idx=Math.max(0,Math.min(3,idx));
+  switchView(order[idx]);
+}
+dock.addEventListener('pointerup',endDockDrag);
+dock.addEventListener('pointercancel',()=>{draggingDock=false;setIndicator(currentView)});
+
+/* СВАЙП СТРАНИЦ */
+const app=document.getElementById('app');
+let tx=0,ty=0,swiping=false;
+app.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY;swiping=true;},{passive:true});
+app.addEventListener('touchend',e=>{
+  if(!swiping)return;swiping=false;
+  const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;
+  if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5){
+    if(dx<0&&currentView<3)switchView(order[currentView+1]);
+    if(dx>0&&currentView>0)switchView(order[currentView-1]);
+  }
+},{passive:true});
+
+/* ПАРАЛЛАКС ФОНА */
+const blobs=document.getElementById('blobs');
+window.addEventListener('pointermove',e=>{
+  const x=(e.clientX/window.innerWidth-.5)*26,y=(e.clientY/window.innerHeight-.5)*26;
+  blobs.style.transform=`translate(${x}px,${y}px)`;
+});
+</script>
+</body>
+</html>
